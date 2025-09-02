@@ -1,0 +1,24 @@
+# Python virtual environment
+venv/
+ENV/
+env/
+.venv/
+
+# Apache server config and logs
+*.log
+*.pid
+*.seed
+*.key
+*.crt
+*.pem
+
+# Apache config files
+httpd.conf
+apache2.conf
+*.conf
+
+# Pycache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
