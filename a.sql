@@ -1,0 +1,45 @@
+--DDL SQL NOTES
+CREATE DATABASE IF NOT EXISTS MYDB
+DROP DATABASE MYDB
+CREATE TABLE IF NOT EXISTS users(
+    id INTEGER,
+    username VARCHAR(255),
+    email VARCHAR(255),
+    password VARCHAR(255)
+)
+DROP TABLE users
+ALTER TABLE users
+TRUNCATE TABLE users
+
+CREATE TABLE user1(
+    id INTEGER NOT NULL,
+    username VARCHAR(255)
+)
+
+CREATE TABLE user1(
+    id INTEGER NOT NULL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE
+    -- CONSTRAINT U_email UNIQUE(email,username)
+    -- PRIMARY KEY(id,email)
+)
+
+CREATE TABLE orders(
+    order_id INTEGER NOT NULL PRIMARY KEY,
+    user_id INTEGER,
+    time_of_order datetime,
+    FOREIGN KEY (userid) REFERENCES user1(id)
+)
+
+CREATE TABLE students(
+    stu_id INTEGER NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    sname VARCHAR(255),
+    email VARCHAR(255),
+    age INTEGER CHECK (age > 6 AND age < 18)
+    gender VARCHAR(255) DEFAULT "Others"
+    curr_time datetime DEFAULT CURRENT_TIMESTAMP
+)
+
+ALTER TABLE students ADD COLUMN college VARCHAR(255)
+ALTER TABLE students DROP COLUMN age VARCHAR(255)
+ALTER TABLE students MODIFY COLUMN sname INTEGER
+ALTER TABLE students DROP CONSTRAINT U_email
